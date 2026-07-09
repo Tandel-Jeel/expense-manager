@@ -5,7 +5,7 @@
    charts, filters, reports, toasts.
    ============================================ */
 
-const Dashboard = (() => {
+(() => {
 
   // ---- State ----
   let currentSection = 'overview';
@@ -478,8 +478,8 @@ const Dashboard = (() => {
         <td>${escapeHtml(e.notes || '-')}</td>
         <td class="amount-expense">₹${parseFloat(e.amount).toFixed(2)}</td>
         <td>
-          <button class="action-btn edit" onclick="Dashboard.editExpense('${e.id}')"><i class="fas fa-edit"></i></button>
-          <button class="action-btn delete" onclick="Dashboard.deleteExpense('${e.id}')"><i class="fas fa-trash"></i></button>
+          <button class="action-btn edit" onclick="window.Dashboard.editExpense('${e.id}')"><i class="fas fa-edit"></i></button>
+          <button class="action-btn delete" onclick="window.Dashboard.deleteExpense('${e.id}')"><i class="fas fa-trash"></i></button>
         </td>
       </tr>`)
       .join('');
@@ -507,8 +507,8 @@ const Dashboard = (() => {
         <td>${escapeHtml(inc.notes || '-')}</td>
         <td class="amount-income">₹${parseFloat(inc.amount).toFixed(2)}</td>
         <td>
-          <button class="action-btn edit" onclick="Dashboard.editIncome('${inc.id}')"><i class="fas fa-edit"></i></button>
-          <button class="action-btn delete" onclick="Dashboard.deleteIncome('${inc.id}')"><i class="fas fa-trash"></i></button>
+          <button class="action-btn edit" onclick="window.Dashboard.editIncome('${inc.id}')"><i class="fas fa-edit"></i></button>
+          <button class="action-btn delete" onclick="window.Dashboard.deleteIncome('${inc.id}')"><i class="fas fa-trash"></i></button>
         </td>
       </tr>`)
       .join('');
@@ -769,6 +769,4 @@ const Dashboard = (() => {
     init();
   }
 
-  // ---- Public API (for other modules) ----
-  return { refreshAll, refreshCharts };
 })();
